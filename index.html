@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1769d2">
+<title>Blue Revision</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--blue:#1769d2;--blue2:#eaf3ff;--navy:#12345a;--ink:#18283d;--muted:#64748b;--line:#d9e6f5;--bg:#f5f9ff;--white:#fff;--green:#13845b;--red:#c14b56}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#1559b7,#3289ed);color:white;padding:24px 18px 22px;border-radius:0 0 25px 25px}
+.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:25px;margin:0;font-weight:800;letter-spacing:-.5px}.sub{margin:7px 0 0;color:#e6f1ff;font-size:14px}
+main{max-width:760px;margin:auto;padding:18px 15px 100px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}
+.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:13px 10px;text-align:center;box-shadow:0 3px 12px #174b8110}.stat strong{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:11px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 11px}.sectionhead h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:13px}
+button,input,textarea,select{font:inherit}button{border:0;cursor:pointer;border-radius:12px;padding:11px 14px;font-weight:700}
+.primary{background:var(--blue);color:white}.soft{background:var(--blue2);color:var(--blue)}.ghost{background:white;border:1px solid var(--line);color:var(--navy)}.danger{background:#fff0f1;color:var(--red)}
+.decklist{display:grid;gap:10px}.deck{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 12px #174b8108}.deckicon{width:43px;height:43px;border-radius:13px;background:var(--blue2);display:grid;place-items:center;font-size:21px}.deckinfo{flex:1;min-width:0}.deckinfo strong{display:block}.deckinfo small{color:var(--muted)}.deckactions{display:flex;gap:6px}
+.empty{background:white;border:1px dashed #b8cde6;border-radius:16px;padding:22px;text-align:center;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:15px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd9ea;border-radius:11px;background:white;color:var(--ink);outline:none}textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px}.row>*{flex:1}
+.hidden{display:none!important}
+.flashcard{min-height:235px;background:linear-gradient(145deg,#fff,#f0f7ff);border:1px solid #c9def7;border-radius:22px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 10px 25px #164c8410;cursor:pointer}
+.flashcard .tag{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:var(--blue);font-weight:800;margin-bottom:18px}.flashcard .face{font-size:23px;line-height:1.35;font-weight:750;white-space:pre-wrap;overflow-wrap:anywhere}.flashcard .hint{margin-top:20px;color:var(--muted);font-size:12px}
+.progress{height:8px;background:#e4edf8;border-radius:20px;overflow:hidden;margin:13px 0}.progress>div{height:100%;background:var(--blue);width:0}
+.reviewactions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.reviewactions button{padding:14px}.know{background:#e8f7f1;color:var(--green)}.miss{background:#fff0f1;color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:4}
+.navinner{max-width:760px;width:100%;display:flex;gap:8px}.navinner button{flex:1;background:transparent;color:var(--muted);font-size:12px;padding:8px}.navinner button.active{background:var(--blue2);color:var(--blue)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{flex:1}
+.small{font-size:12px;color:var(--muted)}.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#12345a;color:white;padding:10px 16px;border-radius:99px;z-index:10;box-shadow:0 5px 20px #0002}
+@media(min-width:600px){header{padding:28px calc((100% - 720px)/2 + 18px)}main{padding-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="headrow"><div><h1>Blue Revision</h1><p class="sub">Small steps. Strong recall. Exam ready.</p></div><div style="font-size:30px">📘</div></div></header>
+<main>
+<section id="home">
+ <div class="stats">
+  <div class="stat"><strong id="statDecks">0</strong><span>SUBJECTS</span></div>
+  <div class="stat"><strong id="statCards">0</strong><span>FLASHCARDS</span></div>
+  <div class="stat"><strong id="statKnown">0</strong><span>MARKED KNOWN</span></div>
+ </div>
+ <div class="sectionhead"><h2>Your subjects</h2><button class="primary" onclick="show('addDeck')">＋ New subject</button></div>
+ <div id="deckList" class="decklist"></div>
+ <div class="panel"><strong>💡 Revision tip</strong><p class="muted" style="margin-bottom:0">Try answering before you flip the card. Mark “Need practice” when you're unsure, then revisit those cards.</p></div>
+</section>
+<section id="addDeck" class="hidden">
+ <div class="sectionhead"><h2>Create a subject</h2></div>
+ <div class="panel">
+  <label for="deckName">Subject or topic name</label><input id="deckName" placeholder="e.g. Biology – Cells" maxlength="50">
+  <div class="toolbar" style="margin-top:15px"><button class="primary" onclick="createDeck()">Create subject</button><button class="ghost" onclick="show('home')">Cancel</button></div>
+ </div>
+</section>
+<section id="deckView" class="hidden">
+ <div class="sectionhead"><div><h2 id="deckTitle">Subject</h2><div class="muted" id="deckCount"></div></div><button class="soft" onclick="show('home')">← Subjects</button></div>
+ <div class="toolbar"><button class="primary" onclick="startReview()">▶ Study cards</button><button class="soft" onclick="show('addCard')">＋ Add card</button></div>
+ <div id="cardList" class="decklist" style="margin-top:13px"></div>
+</section>
+<section id="addCard" class="hidden">
+ <div class="sectionhead"><h2 id="cardFormTitle">Add a flashcard</h2></div>
+ <div class="panel">
+  <label for="front">Question / front</label><textarea id="front" placeholder="Write a question or key term"></textarea>
+  <label for="back">Answer / back</label><textarea id="back" placeholder="Write a short answer"></textarea>
+  <div class="toolbar" style="margin-top:15px"><button class="primary" onclick="saveCard()">Save card</button><button class="ghost" onclick="cancelCard()">Cancel</button></div>
+ </div>
+</section>
+<section id="review" class="hidden">
+ <div class="sectionhead"><div><h2 id="reviewTitle">Study session</h2><div class="muted" id="reviewCount"></div></div><button class="soft" onclick="show('deckView')">Finish</button></div>
+ <div class="progress"><div id="progressFill"></div></div>
+ <div class="flashcard" onclick="flipCard()" role="button" tabindex="0" aria-label="Flip flashcard">
+  <div class="tag" id="faceTag">QUESTION</div><div class="face" id="faceText">Your question appears here</div><div class="hint" id="flipHint">Tap card to reveal answer</div>
+ </div>
+ <div class="reviewactions"><button class="miss" onclick="rateCard(false)">↻ Need practice</button><button class="know" onclick="rateCard(true)">✓ I knew it</button></div>
+ <p class="small" style="text-align:center">Your progress is saved on this device.</p>
+</section>
+<section id="settings" class="hidden">
+ <div class="sectionhead"><h2>Backup & settings</h2></div>
+ <div class="panel">
+  <strong>Keep your revision safe</strong><p class="muted">Export your subjects and cards as a backup file. Import it later on this device or another browser.</p>
+  <div class="toolbar"><button class="primary" onclick="exportData()">↓ Export backup</button><button class="soft" onclick="document.getElementById('importFile').click()">↑ Import backup</button></div>
+  <input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)">
+ </div>
+ <div class="panel"><strong>About Blue Revision</strong><p class="muted">A simple, private revision tool. Your flashcards stay in this browser on this device unless you export a backup.</p><button class="danger" onclick="resetProgress()">Reset study progress</button></div>
+</section>
+</main>
+<nav><div class="navinner">
+ <button id="navHome" class="active" onclick="show('home')">⌂<br>Subjects</button>
+ <button id="navSettings" onclick="show('settings')">⚙<br>Backup</button>
+</div></nav>
+<div id="toast" class="toast hidden"></div>
+<script>
+const KEY='blueRevisionData_v1';
+let data=load(), currentDeck=null, editId=null, queue=[], index=0, flipped=false;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{decks:[]}}catch(e){return {decks:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderHome()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),1800)}
+function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.getElementById('navHome').classList.toggle('active',id!=='settings');document.getElementById('navSettings').classList.toggle('active',id==='settings');if(id==='home')renderHome();if(id==='deckView')renderDeck()}
+function renderHome(){let decks=data.decks||[];document.getElementById('statDecks').textContent=decks.length;document.getElementById('statCards').textContent=decks.reduce((n,d)=>n+d.cards.length,0);document.getElementById('statKnown').textContent=decks.reduce((n,d)=>n+d.cards.filter(c=>c.known).length,0);let el=document.getElementById('deckList');el.innerHTML='';if(!decks.length){el.innerHTML='<div class="empty"><div style="font-size:30px">🗂️</div><strong>No subjects yet</strong><p>Create your first subject, then add questions and answers.</p></div>';return}decks.forEach(d=>{let b=document.createElement('div');b.className='deck';b.innerHTML=`<div class="deckicon">📚</div><div class="deckinfo"><strong></strong><small>${d.cards.length} cards · ${d.cards.filter(c=>c.known).length} known</small></div><button class="soft">Open →</button>`;b.querySelector('strong').textContent=d.name;b.querySelector('button').onclick=()=>{currentDeck=d.id;show('deckView')};el.appendChild(b)})}
+function createDeck(){let name=document.getElementById('deckName').value.trim();if(!name){toast('Add a subject name first');return}let d={id:uid(),name,cards:[]};data.decks.push(d);currentDeck=d.id;document.getElementById('deckName').value='';save();show('deckView')}
+function deck(){return data.decks.find(d=>d.id===currentDeck)}
+function renderDeck(){let d=deck();if(!d){show('home');return}document.getElementById('deckTitle').textContent=d.name;document.getElementById('deckCount').textContent=d.cards.length+' flashcards';let el=document.getElementById('cardList');el.innerHTML='';if(!d.cards.length){el.innerHTML='<div class="empty">No cards yet. Add your first question and answer.</div>'}d.cards.forEach(c=>{let b=document.createElement('div');b.className='deck';let info=document.createElement('div');info.className='deckinfo';let q=document.createElement('strong');q.textContent=c.front;let a=document.createElement('small');a.textContent=c.known?'✓ Marked known':'Needs practice / not reviewed';info.append(q,a);let edit=document.createElement('button');edit.className='soft';edit.textContent='Edit';edit.onclick=()=>editCard(c.id);let del=document.createElement('button');del.className='ghost';del.textContent='×';del.setAttribute('aria-label','Delete card');del.onclick=()=>{if(confirm('Delete this flashcard?')){d.cards=d.cards.filter(x=>x.id!==c.id);save();renderDeck()}};b.append(info,edit,del);el.appendChild(b)});if(d.cards.length){let del=document.createElement('button');del.className='danger';del.style.marginTop='15px';del.textContent='Delete this subject';del.onclick=()=>{if(confirm('Delete this subject and all its cards?')){data.decks=data.decks.filter(x=>x.id!==currentDeck);currentDeck=null;save();show('home')}};el.appendChild(del)}}
+function editCard(id){let c=deck().cards.find(x=>x.id===id);editId=id;document.getElementById('front').value=c.front;document.getElementById('back').value=c.back;document.getElementById('cardFormTitle').textContent='Edit flashcard';show('addCard')}
+function cancelCard(){editId=null;document.getElementById('front').value='';document.getElementById('back').value='';show('deckView')}
+function saveCard(){let f=document.getElementById('front').value.trim(),b=document.getElementById('back').value.trim();if(!f||!b){toast('Fill in both sides of the card');return}let d=deck();if(editId){let c=d.cards.find(x=>x.id===editId);c.front=f;c.back=b}else d.cards.push({id:uid(),front:f,back:b,known:false});save();editId=null;document.getElementById('front').value='';document.getElementById('back').value='';show('deckView');toast('Flashcard saved')}
+function startReview(){let d=deck();if(!d.cards.length){toast('Add some cards first');return}queue=[...d.cards].sort((a,b)=>(a.known?1:0)-(b.known?1:0));index=0;flipped=false;document.getElementById('reviewTitle').textContent=d.name;show('review');drawCard()}
+function drawCard(){let d=deck();if(index>=queue.length){document.getElementById('faceTag').textContent='SESSION COMPLETE';document.getElementById('faceText').textContent='Great work! You reviewed '+queue.length+' cards.';document.getElementById('flipHint').textContent='Finish to return to your subject';document.querySelector('.reviewactions').classList.add('hidden');document.getElementById('progressFill').style.width='100%';document.getElementById('reviewCount').textContent='Completed';return}let c=queue[index];flipped=false;document.querySelector('.reviewactions').classList.remove('hidden');document.getElementById('faceTag').textContent='QUESTION';document.getElementById('faceText').textContent=c.front;document.getElementById('flipHint').textContent='Tap card to reveal answer';document.getElementById('reviewCount').textContent='Card '+(index+1)+' of '+queue.length;document.getElementById('progressFill').style.width=(index/queue.length*100)+'%'}
+function flipCard(){if(index>=queue.length)return;flipped=!flipped;let c=queue[index];document.getElementById('faceTag').textContent=flipped?'ANSWER':'QUESTION';document.getElementById('faceText').textContent=flipped?c.back:c.front;document.getElementById('flipHint').textContent=flipped?'Tap again to see the question':'Tap card to reveal answer'}
+function rateCard(known){if(index>=queue.length)return;let c=queue[index];c.known=known;save();index++;drawCard()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='blue-revision-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exported')}
+function importData(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let parsed=JSON.parse(r.result);if(!parsed||!Array.isArray(parsed.decks)||parsed.decks.some(d=>!d.name||!Array.isArray(d.cards)))throw Error();if(confirm('Replace your current subjects with this backup?')){data=parsed;save();toast('Backup imported')}}catch(err){toast('That backup file could not be read')}e.target.value=''};r.readAsText(file)}
+function resetProgress(){if(confirm('Reset all known / need-practice marks? Your cards will stay.')){data.decks.forEach(d=>d.cards.forEach(c=>c.known=false));save();toast('Study progress reset')}}
+renderHome();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
